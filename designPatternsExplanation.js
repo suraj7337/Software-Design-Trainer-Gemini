@@ -1,0 +1,32 @@
+const DEEP_PATTERNS = {
+            "Single Responsibility Principle (SRP)": { "Explanation": "Every class or function should have only one job.", "Example": "If you have a class Car, it should only deal with things related to a car, not things like paying insurance." },
+            "Open/Closed Principle (OCP)": { "Explanation": "Open for extension, but closed for modification. Add features without changing existing code.", "Example": "Adding new shape classes to an area calculator instead of modifying the calculator for every new shape." },
+            "Liskov Substitution Principle (LSP)": { "Explanation": "Objects of a child class should be able to replace objects of the parent class without breaking the program.", "Example": "A Penguin class inheriting from Bird should still work as a Bird even if it can't fly." },
+            "Interface Segregation Principle (ISP)": { "Explanation": "Don't force a class to implement methods it doesn't need. Break down large interfaces.", "Example": "Creating FlyingAnimal and SwimmingAnimal instead of one Animal interface with fly() for a fish." },
+            "Dependency Inversion Principle (DIP)": { "Explanation": "High-level modules should depend on abstractions (interfaces), not low-level modules.", "Example": "A Driver depending on a Vehicle interface rather than a specific Sedan class." },
+            "Singleton": { "Explanation": "Only one instance of a class is allowed. Like a single remote control for a TV.", "Example": "A DatabaseConnection class ensuring only one connection exists across the program." },
+            "Factory": { "Explanation": "Instead of creating objects directly, a factory creates objects for you based on conditions.", "Example": "A PizzaFactory making Margherita or Pepperoni based on an order string." },
+            "Abstract Factory": { "Explanation": "Creates families of related objects without specifying their concrete classes.", "Example": "A CarFactory creating compatible engine and wheel parts for different car types." },
+            "Builder": { "Explanation": "Step-by-step construction of complex objects.", "Example": "Building a House by adding walls, roof, and windows one by one." },
+            "Prototype": { "Explanation": "Cloning existing objects instead of creating new ones from scratch.", "Example": "Copying a blueprint of a house to create identical houses." },
+            "Adapter": { "Explanation": "Makes one class work with another class it wasn't designed for.", "Example": "A power adapter helping you plug a device into a socket that wouldn't fit." },
+            "Bridge": { "Explanation": "Separates abstraction from implementation so both can evolve independently.", "Example": "A RemoteControl controlling both TV and Radio without needing internal modifications." },
+            "Composite": { "Explanation": "Treats individual objects and groups of objects the same way.", "Example": "A Folder containing both files and other folders, treated uniformly." },
+            "Decorator": { "Explanation": "Adds behavior to an object dynamically without modifying its structure.", "Example": "Adding milk or sugar to a Coffee object without changing the Coffee class." },
+            "Façade": { "Explanation": "Provides a simple interface to a complex system.", "Example": "A TV remote hiding the internal complexity of the electronics." },
+            "Flyweight": { "Explanation": "Reduces memory by sharing common data between similar objects.", "Example": "Reusing the same tree model for 1000 positions in a forest scene." },
+            "Proxy": { "Explanation": "Controls access to an object by acting as its stand-in.", "Example": "A credit card acting as a proxy for cash." },
+            "Chain of Responsibility": { "Explanation": "Passes a request along a chain of handlers until one processes it.", "Example": "A complaint going from employee to manager to director." },
+            "Command": { "Explanation": "Encapsulates a request as an object, allowing for queuing or undoing.", "Example": "An undo button in an app reversing the last action object." },
+            "Interpreter": { "Explanation": "Defines a grammatical representation for a language to evaluate sentences.", "Example": "Google Translate interpreting words from one language to another." },
+            "Iterator": { "Explanation": "Accesses elements of a collection without exposing its underlying structure.", "Example": "Using a TV remote's 'Next' button to browse channels without knowing the database." },
+            "Mediator": { "Explanation": "Allows objects to communicate without knowing about each other directly.", "Example": "An Air Traffic Controller managing planes that don't talk to each other directly." },
+            "Memento": { "Explanation": "Captures and restores an object's internal state.", "Example": "A video game save system." },
+            "Observer": { "Explanation": "Notifies all dependents automatically when an object changes state.", "Example": "Social media followers getting notified when you post." },
+            "State": { "Explanation": "Allows an object to change behavior when its internal state changes.", "Example": "A phone behaving differently in Silent vs Ringing state." },
+            "Strategy": { "Explanation": "Defines a family of interchangeable algorithms.", "Example": "A payment system choosing between Credit Card, PayPal, or Bitcoin." },
+            "Template Method": { "Explanation": "Defines the skeleton of an algorithm, letting subclasses override steps.", "Example": "A recipe defining steps like Prep, Cook, Serve, while ingredients change." },
+            "Visitor": { "Explanation": "Adds operations to a class without changing the class itself.", "Example": "A museum guide explaining exhibits without modifying the exhibits." }
+        };
+
+export {DEEP_PATTERNS};

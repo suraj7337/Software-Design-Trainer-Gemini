@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Design Trainer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .category-btn.active { border-color: currentColor; background-color: rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+
+    <div id="app" class="w-full max-w-2xl glass rounded-2xl shadow-xl p-6 md:p-8 transition-all duration-300">
+        <!-- Main Menu -->
+        <div id="menu" class="space-y-6">
+            <div class="text-center">
+                <h1 class="text-3xl font-bold text-slate-800">Software Design Trainer</h1>
+                <p class="text-slate-500 mt-2">UML Relations, SOLID & Design Patterns</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- UML Sections -->
+                <button onclick="startQuiz(1)" class="p-4 border-2 border-blue-100 hover:border-blue-500 rounded-xl transition-all text-left bg-white shadow-sm">
+                    <span class="block text-lg font-semibold text-blue-600">1: UML Types</span>
+                    <span class="text-xs text-slate-500">List the 6 basic UML relationship types.</span>
+                </button>
+                <button onclick="startQuiz(2)" class="p-4 border-2 border-indigo-100 hover:border-indigo-500 rounded-xl transition-all text-left bg-white shadow-sm">
+                    <span class="block text-lg font-semibold text-indigo-600">2: Semantic Meanings</span>
+                    <span class="text-xs text-slate-500">Match "is-a", "has-a", etc.</span>
+                </button>
+                <button onclick="startQuiz(3)" class="p-4 border-2 border-purple-100 hover:border-purple-500 rounded-xl transition-all text-left bg-white shadow-sm">
+                    <span class="block text-lg font-semibold text-purple-600">3: Notation Symbols</span>
+                    <span class="text-xs text-slate-500">Identify visual UML symbols.</span>
+                </button>
+                <!-- Design Pattern Categories -->
+                <button onclick="startQuiz(4)" class="p-4 border-2 border-emerald-100 hover:border-emerald-500 rounded-xl transition-all text-left bg-white shadow-sm">
+                    <span class="block text-lg font-semibold text-emerald-600">4: Pattern Categories</span>
+                    <span class="text-xs text-slate-500">Categorize (Creational, Structural, etc.)</span>
+                </button>
+                <!-- Deep Dive Explanations & Examples -->
+                <button onclick="startQuiz(5)" class="p-4 border-2 border-orange-100 hover:border-orange-500 rounded-xl transition-all text-left bg-white shadow-sm">
+                    <span class="block text-lg font-semibold text-orange-600">5: Pattern Explanations</span>
+                    <span class="text-xs text-slate-500">Identify patterns by their definition.</span>
+                </button>
+                <button onclick="startQuiz(6)" class="p-4 border-2 border-rose-100 hover:border-rose-500 rounded-xl transition-all text-left bg-white shadow-sm">
+                    <span class="block text-lg font-semibold text-rose-600">6: Real-world Examples</span>
+                    <span class="text-xs text-slate-500">Identify patterns by their analogies.</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="hidden space-y-6">
+            <div class="flex justify-between items-center border-b pb-4">
+                <h2 id="quiz-title" class="text-xl font-bold text-slate-800"></h2>
+                <button onclick="showMenu()" class="text-slate-400 hover:text-red-500 text-sm font-medium">Exit Quiz</button>
+            </div>
+
+            <div id="quiz-content" class="space-y-4 max-h-[60vh] overflow-y-auto px-2">
+                <!-- Content generated via JS -->
+            </div>
+
+            <div id="quiz-footer" class="flex justify-between items-center pt-4 border-t">
+                <span id="quiz-progress" class="text-sm text-slate-400"></span>
+                <button id="submit-btn" class="bg-slate-800 hover:bg-black text-white px-8 py-2 rounded-lg font-semibold transition-all shadow-md">
+                    Check Answers
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results" class="hidden text-center space-y-6 animate-in fade-in zoom-in duration-300">
+            <div id="result-icon" class="w-20 h-20 mx-auto bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl">🏆</div>
+            <div class="space-y-2">
+                <h2 class="text-2xl font-bold text-slate-800">Quiz Completed!</h2>
+                <p id="score-text" class="text-xl text-slate-600"></p>
+                <div id="feedback-list" class="text-left bg-slate-50 p-4 rounded-lg text-sm space-y-2 max-h-64 overflow-y-auto mt-4 border"></div>
+            </div>
+            <button onclick="showMenu()" class="w-full bg-slate-800 text-white py-3 rounded-xl font-semibold hover:bg-slate-900 transition-all">
+                Back to Home
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        import {UML_TYPES as UML_TYPES} from './umlTypes.js';
+        import {MAPPING as MAPPING} from './umlMapping.js';
+        import {ICONS as ICONS} from './umlIcons.js';
+        import {DESIGN_PATTERNS_CATS as DESIGN_PATTERNS_CATS} from './designPatternsCategory.js';
+        import {DEEP_PATTERNS as DEEP_PATTERNS} from './designPatternsExplanation.js';
+
+        
+        let currentMode = 0;
+        let quizItems = [];
+
+        window.showMenu = function () {
+            document.getElementById('menu').classList.remove('hidden');
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('results').classList.add('hidden');
+        }
+
+        window.startQuiz =  function (mode) {
+            currentMode = mode;
+            document.getElementById('menu').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            const content = document.getElementById('quiz-content');
+            const title = document.getElementById('quiz-title');
+            content.innerHTML = '';
+
+            if (mode === 1) {
+                title.innerText = "Name UML Relations";
+                for (let i = 0; i < 6; i++) {
+                    content.innerHTML += `<div class="flex items-center gap-3"><span class="text-slate-300 w-4">${i+1}</span><input type="text" class="mode1-input w-full p-3 border-b-2 outline-none" placeholder="..."></div>`;
+                }
+            } else if (mode === 2) {
+                title.innerText = "Semantic Meanings";
+                [...UML_TYPES].sort(() => Math.random() - 0.5).forEach(type => {
+                    content.innerHTML += `<div class="p-3 bg-white border rounded-xl"><label class="block text-xs font-bold text-indigo-500 mb-1">${type}</label><input type="text" data-key="${type}" class="mode2-input w-full p-2 bg-slate-50 rounded outline-none" placeholder="Meaning..."></div>`;
+                });
+            } else if (mode === 3) {
+                title.innerText = "UML Symbols";
+                const iconsArr = Object.values(ICONS).sort(() => Math.random() - 0.5);
+                content.innerHTML = `<div class="grid grid-cols-2 gap-2 mb-4">${iconsArr.map((ic, i) => `<div class="bg-slate-800 text-white p-2 rounded text-xs">${i+1}: ${ic}</div>`).join('')}</div>`;
+                UML_TYPES.forEach(type => {
+                    content.innerHTML += `<div class="flex items-center justify-between p-3 bg-white border rounded-xl mb-2"><span>${type}</span><input type="number" data-key="${type}" data-legend='${JSON.stringify(iconsArr)}' class="mode3-input w-16 p-2 border rounded text-center"></div>`;
+                });
+            } else if (mode === 4) {
+                title.innerText = "Categorize Patterns";
+                quizItems = [];
+                Object.keys(DESIGN_PATTERNS_CATS).forEach(c => DESIGN_PATTERNS_CATS[c].forEach(p => quizItems.push({name: p, cat: c})));
+                quizItems.sort(() => Math.random() - 0.5).forEach((item, idx) => {
+                    content.innerHTML += `<div class="p-4 bg-white border rounded-xl space-y-2"><b>${item.name}</b><div class="flex gap-2">${['Creational', 'Structural', 'Behavioral'].map(c => `<button onclick="selectCategory(this, ${idx}, '${c}')" class="cat-opt-${idx} flex-1 py-1 text-xs border rounded-lg">${c}</button>`).join('')}</div></div>`;
+                });
+            } else if (mode === 5 || mode === 6) {
+                title.innerText = mode === 5 ? "Identify by Explanation" : "Identify by Example";
+                const typeKey = mode === 5 ? "Explanation" : "Example";
+                const keys = Object.keys(DEEP_PATTERNS);
+                const pool = keys.map(k => DEEP_PATTERNS[k][typeKey]);
+                
+                quizItems = keys.sort(() => Math.random() - 0.5);
+                quizItems.forEach((pattern, idx) => {
+                    const correctAns = DEEP_PATTERNS[pattern][typeKey];
+                    let options = [correctAns];
+                    while(options.length < 4) {
+                        let rand = pool[Math.floor(Math.random() * pool.length)];
+                        if(!options.includes(rand)) options.push(rand);
+                    }
+                    options.sort(() => Math.random() - 0.5);
+                    
+                    content.innerHTML += `
+                        <div class="p-4 bg-white border rounded-xl shadow-sm space-y-3">
+                            <div class="text-sm font-bold text-slate-500 uppercase">${pattern}</div>
+                            <div class="space-y-2">
+                                ${options.map(opt => `
+                                    <button onclick="selectDeep(this, ${idx}, '${opt.replace(/'/g, "\\'")}')" class="deep-opt-${idx} w-full text-left p-3 text-sm border rounded-lg hover:bg-slate-50 transition-all">${opt}</button>
+                                `).join('')}
+                            </div>
+                        </div>`;
+                });
+            }
+            document.getElementById('submit-btn').onclick = checkAnswers;
+        }
+
+        window.selectCategory =  function (btn, idx, cat) {
+            document.querySelectorAll(`.cat-opt-${idx}`).forEach(b => b.classList.remove('bg-emerald-600', 'text-white', 'active'));
+            btn.classList.add('bg-emerald-600', 'text-white', 'active');
+        }
+
+        window.selectDeep =  function(btn, idx, val) {
+            document.querySelectorAll(`.deep-opt-${idx}`).forEach(b => b.classList.remove('bg-orange-600', 'bg-rose-600', 'text-white', 'active'));
+            const color = currentMode === 5 ? 'bg-orange-600' : 'bg-rose-600';
+            btn.classList.add(color, 'text-white', 'active');
+            btn.dataset.value = val;
+        }
+
+        window.checkAnswers =  function() {
+            let correct = 0, total = 6, feedback = [];
+
+            if (currentMode === 1) {
+                const inputs = Array.from(document.querySelectorAll('.mode1-input')).map(i => i.value.trim().toLowerCase());
+                UML_TYPES.forEach(t => {
+                    if (inputs.includes(t.toLowerCase())) { correct++; feedback.push(`✓ ${t}`); }
+                    else feedback.push(`✗ ${t}`);
+                });
+            } else if (currentMode === 2) {
+                document.querySelectorAll('.mode2-input').forEach(i => {
+                    const k = i.getAttribute('data-key');
+                    if (i.value.trim().toLowerCase() === MAPPING[k].toLowerCase()) { correct++; feedback.push(`✓ ${k}`); }
+                    else feedback.push(`✗ ${k}: ${MAPPING[k]}`);
+                });
+            } else if (currentMode === 3) {
+                document.querySelectorAll('.mode3-input').forEach(i => {
+                    const k = i.getAttribute('data-key'), idx = parseInt(i.value)-1, leg = JSON.parse(i.getAttribute('data-legend'));
+                    if (leg[idx] === ICONS[k]) { correct++; feedback.push(`✓ ${k}`); }
+                    else feedback.push(`✗ ${k}: ${ICONS[k]}`);
+                });
+            } else if (currentMode === 4) {
+                total = quizItems.length;
+                quizItems.forEach((item, idx) => {
+                    const sel = document.querySelector(`.cat-opt-${idx}.active`)?.innerText;
+                    if (sel === item.cat) { correct++; feedback.push(`✓ ${item.name}`); }
+                    else feedback.push(`✗ ${item.name}: ${item.cat}`);
+                });
+            } else if (currentMode === 5 || currentMode === 6) {
+                total = quizItems.length;
+                const typeKey = currentMode === 5 ? "Explanation" : "Example";
+                quizItems.forEach((pattern, idx) => {
+                    const sel = document.querySelector(`.deep-opt-${idx}.active`)?.dataset.value;
+                    const ans = DEEP_PATTERNS[pattern][typeKey];
+                    if (sel === ans) { correct++; feedback.push(`✓ <b>${pattern}:</b> Correct`); }
+                    else feedback.push(`✗ <b>${pattern}:</b> ${ans}`);
+                });
+            }
+
+            showResults(correct, total, feedback);
+        }
+
+        window.showResults = function(score, total, feedback) {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('results').classList.remove('hidden');
+            document.getElementById('score-text').innerText = `${score} / ${total} Correct`;
+            document.getElementById('feedback-list').innerHTML = feedback.join('<hr class="my-1">');
+        }
+    </script>
+</body>
+</html>
